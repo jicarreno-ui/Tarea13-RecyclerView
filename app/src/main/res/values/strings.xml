@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Dispositivos RecyclerView</string>
+    <string name="catalogo">Catálogo de dispositivos</string>
+    <string name="agregar">Agregar dispositivo</string>
+    <string name="lista">Vista lista</string>
+    <string name="cuadricula">Vista cuadrícula</string>
+    <string name="detalle">Detalle del dispositivo</string>
+</resources>
