@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Dispositivos" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#5422C7</item>
+        <item name="colorSecondary">#8B5CF6</item>
+        <item name="android:statusBarColor">#35108F</item>
+        <item name="android:navigationBarColor">#160B2E</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
