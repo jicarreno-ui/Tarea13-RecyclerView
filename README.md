@@ -36,8 +36,5 @@ Aplicación Android en Kotlin que presenta un catálogo de dispositivos usando R
 3. Espera la sincronización de Gradle.
 4. Ejecuta la app en un emulador o dispositivo Android.
 
-## Evidencias
-Sube en `evidencias/` las capturas reales de: catálogo en lista, catálogo en cuadrícula, detalle, dispositivo agregado y dispositivo eliminado. Las ilustraciones de diseño no sustituyen las capturas de ejecución.
-
 ## Autor
 Jarel Isaac Carreño Espinar
