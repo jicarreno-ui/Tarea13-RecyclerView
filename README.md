@@ -5,18 +5,39 @@
 **Estudiante:** Jarel Isaac Carreño Espinar
 
 ## Descripción
-Catálogo Android con RecyclerView, vista de lista y cuadrícula, adaptación para teléfono/tablet, pantalla de detalle, incorporación de elementos y eliminación con pulsación prolongada.
+Aplicación Android en Kotlin que presenta un catálogo de dispositivos usando RecyclerView y tarjetas Material Design.
 
-## Dependencias (app/build.gradle)
-- androidx.recyclerview:recyclerview:1.3.2
-- com.google.android.material:material:1.12.0
+## Funcionalidades
+- Ocho dispositivos iniciales con iconos ilustrativos.
+- Vista de lista y cuadrícula con cambio desde la interfaz.
+- Dos columnas en teléfonos y cuatro columnas en dispositivos con ancho mínimo de 600 dp.
+- Conservación del modo de visualización al girar la pantalla.
+- Agregar un dispositivo al inicio de la lista.
+- Eliminar un elemento mediante pulsación prolongada.
+- Abrir una pantalla de detalle al tocar una tarjeta.
 
-## Recursos adaptables
-- Teléfono: res/values/integers.xml → 2 columnas.
-- Tablet (sw600dp): res/values-sw600dp/integers.xml → 4 columnas.
+## Estructura
+- `app/src/main/java/com/istg/edu/ec/holamundo/`: modelo, adaptador y actividades.
+- `app/src/main/res/layout/`: pantallas y tarjeta del catálogo.
+- `app/src/main/res/values/integers.xml`: dos columnas para teléfonos.
+- `app/src/main/res/values-sw600dp/integers.xml`: cuatro columnas para tabletas.
+
+## Tecnologías y dependencias
+- Kotlin
+- Android SDK 35
+- RecyclerView 1.3.2
+- Material Components 1.12.0
+- AndroidX AppCompat 1.7.0
+- JDK 17
+
+## Abrir en Android Studio
+1. Descarga el repositorio como ZIP o clónalo.
+2. En Android Studio, selecciona **Open** y elige la carpeta raíz.
+3. Espera la sincronización de Gradle.
+4. Ejecuta la app en un emulador o dispositivo Android.
 
 ## Evidencias
-Añadir capturas reales en evidencias/: lista, cuadrícula, detalle, elemento agregado y elemento eliminado. No se incluyen capturas simuladas.
+Sube en `evidencias/` las capturas reales de: catálogo en lista, catálogo en cuadrícula, detalle, dispositivo agregado y dispositivo eliminado. Las ilustraciones de diseño no sustituyen las capturas de ejecución.
 
-## Nota
-Este repositorio contiene código fuente de referencia para integrar en el proyecto base de la materia. No incluye build/, .gradle/ ni wrapper de un proyecto completo.
+## Autor
+Jarel Isaac Carreño Espinar
