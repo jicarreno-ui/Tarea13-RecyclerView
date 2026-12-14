@@ -1,9 +1,14 @@
 <resources>
     <string name="error_nombre">Escribe el nombre del dispositivo.</string>
-    <string name="dispositivo_agregado">Dispositivo agregado.</string>
+    <string name="dispositivo_agregado">Dispositivo agregado correctamente.</string>
     <string name="categoria_formato">Categoría: %1$s</string>
     <string name="titulo_catalogo">Catálogo de dispositivos</string>
     <string name="agregar">Agregar</string>
     <string name="cambiar_vista">Cambiar vista</string>
     <string name="nombre_dispositivo">Nombre del dispositivo</string>
+    <string name="vista_lista">Mostrar como lista</string>
+    <string name="vista_cuadricula">Mostrar como cuadrícula</string>
+    <string name="detalle">DETALLE DEL DISPOSITIVO</string>
+    <string name="ilustracion_dispositivo">Ilustración del dispositivo</string>
+    <string name="eliminado">Dispositivo eliminado.</string>
 </resources>
