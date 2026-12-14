@@ -4,18 +4,17 @@ plugins {
 }
 
 android {
-    namespace = "com.istg.edu.ec.dispositivos"
+    namespace = "com.istg.edu.ec.holamundo"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.istg.edu.ec.dispositivos"
+        applicationId = "com.istg.edu.ec.holamundo"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
     }
 
-    buildFeatures { viewBinding = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
