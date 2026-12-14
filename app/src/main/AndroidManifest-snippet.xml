@@ -1,0 +1,2 @@
+<!-- Agrega esta actividad dentro de <application> en AndroidManifest.xml -->
+<activity android:name=".DetalleActivity" android:exported="false" />
