@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 class MainActivity : AppCompatActivity() {
     private lateinit var recycler: RecyclerView
     private lateinit var adapter: DispositivoAdapter
+    private lateinit var titulo: TextView
     private var modoCuadricula = false
 
     private val dispositivos = mutableListOf(
@@ -32,15 +34,21 @@ class MainActivity : AppCompatActivity() {
 
         modoCuadricula = savedInstanceState?.getBoolean(KEY_GRID) ?: false
         recycler = findViewById(R.id.recyclerDispositivos)
+        titulo = findViewById(R.id.txtTituloCatalogo)
 
-        adapter = DispositivoAdapter(dispositivos) { dispositivo ->
-            startActivity(Intent(this, DetalleActivity::class.java).apply {
-                putExtra(DetalleActivity.EXTRA_NOMBRE, dispositivo.nombre)
-                putExtra(DetalleActivity.EXTRA_DESCRIPCION, dispositivo.descripcion)
-                putExtra(DetalleActivity.EXTRA_CATEGORIA, dispositivo.categoria)
-            })
-        }
+        adapter = DispositivoAdapter(
+            dispositivos,
+            onClick = { dispositivo ->
+                startActivity(Intent(this, DetalleActivity::class.java).apply {
+                    putExtra(DetalleActivity.EXTRA_NOMBRE, dispositivo.nombre)
+                    putExtra(DetalleActivity.EXTRA_DESCRIPCION, dispositivo.descripcion)
+                    putExtra(DetalleActivity.EXTRA_CATEGORIA, dispositivo.categoria)
+                })
+            },
+            onCountChanged = { cantidad -> actualizarContador(cantidad) }
+        )
         recycler.adapter = adapter
+        actualizarContador(adapter.itemCount)
         aplicarLayoutManager()
 
         findViewById<Button>(R.id.btnCambiarVista).setOnClickListener {
@@ -55,11 +63,17 @@ class MainActivity : AppCompatActivity() {
                 campo.error = getString(R.string.error_nombre)
                 return@setOnClickListener
             }
-            adapter.agregar(Dispositivo(nombre, "Dispositivo agregado por el usuario.", "Personalizado"))
+            adapter.agregar(
+                Dispositivo(nombre, "Dispositivo agregado por el usuario.", "Personalizado")
+            )
             recycler.scrollToPosition(0)
             campo.text.clear()
             Toast.makeText(this, R.string.dispositivo_agregado, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun actualizarContador(cantidad: Int) {
+        titulo.text = getString(R.string.titulo_catalogo_con_cantidad, cantidad)
     }
 
     private fun aplicarLayoutManager() {
@@ -69,7 +83,8 @@ class MainActivity : AppCompatActivity() {
             LinearLayoutManager(this)
         }
         findViewById<Button>(R.id.btnCambiarVista).text =
-            if (modoCuadricula) getString(R.string.vista_lista) else getString(R.string.vista_cuadricula)
+            if (modoCuadricula) getString(R.string.vista_lista)
+            else getString(R.string.vista_cuadricula)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
