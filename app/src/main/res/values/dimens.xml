@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="borde_destacado">3dp</dimen>
+    <dimen name="borde_normal">1dp</dimen>
+</resources>
