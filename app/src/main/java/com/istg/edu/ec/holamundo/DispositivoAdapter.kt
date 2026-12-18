@@ -9,7 +9,8 @@ import com.google.android.material.card.MaterialCardView
 
 class DispositivoAdapter(
     private val elementos: MutableList<Dispositivo>,
-    private val onClick: (Dispositivo) -> Unit
+    private val onClick: (Dispositivo) -> Unit,
+    private val onCountChanged: (Int) -> Unit
 ) : RecyclerView.Adapter<DispositivoAdapter.DispositivoViewHolder>() {
 
     inner class DispositivoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -21,7 +22,8 @@ class DispositivoAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DispositivoViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_dispositivo_card, parent, false)
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_dispositivo_card, parent, false)
         return DispositivoViewHolder(view)
     }
 
@@ -31,12 +33,32 @@ class DispositivoAdapter(
         holder.nombre.text = dispositivo.nombre
         holder.descripcion.text = dispositivo.descripcion
         holder.categoria.text = dispositivo.categoria
+
+        // Ejercicio de refuerzo 2: destacar equipos con pantalla grande.
+        val nombreNormalizado = dispositivo.nombre.lowercase()
+        val tienePantallaGrande = listOf(
+            "tablet", "plegable", "televisor", "chromebook"
+        ).any { nombreNormalizado.contains(it) }
+
+        if (tienePantallaGrande) {
+            holder.tarjeta.strokeColor =
+                holder.itemView.context.getColor(R.color.colorDestacado)
+            holder.tarjeta.strokeWidth =
+                holder.itemView.context.resources.getDimensionPixelSize(R.dimen.borde_destacado)
+        } else {
+            holder.tarjeta.strokeColor =
+                holder.itemView.context.getColor(R.color.borde_normal)
+            holder.tarjeta.strokeWidth =
+                holder.itemView.context.resources.getDimensionPixelSize(R.dimen.borde_normal)
+        }
+
         holder.tarjeta.setOnClickListener { onClick(dispositivo) }
         holder.tarjeta.setOnLongClickListener {
             val actual = holder.bindingAdapterPosition
             if (actual != RecyclerView.NO_POSITION) {
                 elementos.removeAt(actual)
                 notifyItemRemoved(actual)
+                onCountChanged(itemCount)
             }
             true
         }
@@ -47,6 +69,7 @@ class DispositivoAdapter(
     fun agregar(dispositivo: Dispositivo) {
         elementos.add(0, dispositivo)
         notifyItemInserted(0)
+        onCountChanged(itemCount)
     }
 
     private fun iconoPara(categoria: String, nombre: String): String {
